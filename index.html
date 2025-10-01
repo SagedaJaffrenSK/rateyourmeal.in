@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Food Feedback</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <div class="feedback">
+    <div class="heading">
+      <h1>
+        <img src="https://em-content.zobj.net/source/apple/419/curry-rice_1f35b.png" alt="logo">
+        Rate Your Meal
+      </h1>
+    </div>
+
+    <form class="form" method="post" action="https://script.google.com/macros/s/AKfycbxIwVFFZas9hqYIn1B4yUwk3luEDKNRiJPGe8WO0N5WGKDCOx7JmUllnzLl7ZLhaZXMWw/exec">
+
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>What's on the plate?</label>
+      <select name="meal_type" required>
+        <option value="" disabled selected>--Select Meal Type--</option>
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Snacks">Snacks</option>
+        <option value="Dinner">Dinner</option>
+      </select>
+
+      <label>Score the Taste of Yum:</label>
+      <div class="star-rating">
+        <input type="radio" id="taste5" name="taste" value="5" required><label for="taste5">★</label>
+        <input type="radio" id="taste4" name="taste" value="4"><label for="taste4">★</label>
+        <input type="radio" id="taste3" name="taste" value="3"><label for="taste3">★</label>
+        <input type="radio" id="taste2" name="taste" value="2"><label for="taste2">★</label>
+        <input type="radio" id="taste1" name="taste" value="1"><label for="taste1">★</label>
+      </div>
+
+      <label>Quantity Satisfaction Score:</label>
+      <div class="star-rating">
+        <input type="radio" id="quantity5" name="quantity" value="5" required><label for="quantity5">★</label>
+        <input type="radio" id="quantity4" name="quantity" value="4"><label for="quantity4">★</label>
+        <input type="radio" id="quantity3" name="quantity" value="3"><label for="quantity3">★</label>
+        <input type="radio" id="quantity2" name="quantity" value="2"><label for="quantity2">★</label>
+        <input type="radio" id="quantity1" name="quantity" value="1"><label for="quantity1">★</label>
+      </div>
+
+      <label>Hygiene Quality Score:</label>
+      <div class="star-rating">
+        <input type="radio" id="hygiene5" name="hygiene" value="5" required><label for="hygiene5">★</label>
+        <input type="radio" id="hygiene4" name="hygiene" value="4"><label for="hygiene4">★</label>
+        <input type="radio" id="hygiene3" name="hygiene" value="3"><label for="hygiene3">★</label>
+        <input type="radio" id="hygiene2" name="hygiene" value="2"><label for="hygiene2">★</label>
+        <input type="radio" id="hygiene1" name="hygiene" value="1"><label for="hygiene1">★</label>
+      </div>
+
+      <label>Feedback Type:</label>
+      <select name="feedback_type" required>
+        <option value="" disabled selected>--Choose How to Share--</option>
+        <option value="Compliment">Compliment</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Suggestion">Suggestion</option>
+      </select>
+
+      <textarea name="comments" placeholder="Tell Us the Tasty Truth"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      document.querySelector(".form").addEventListener("submit", e => {
+        e.preventDefault(); // stop default reload
+        const form = e.target;
+
+        fetch(form.action, {
+          method: "POST",
+          body: new FormData(form)
+        })
+        .then(res => {
+          if (res.ok) {
+            alert("✅ Feedback submitted successfully!");
+            form.reset(); // clear form after submit
+          } else {
+            alert("❌ Something went wrong. Try again.");
+          }
+        })
+        .catch(() => alert("⚠️ Network error. Please try again."));
+      });
+    </script>
+  </div>
+</body>
+</html>
